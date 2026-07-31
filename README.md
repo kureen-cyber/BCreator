@@ -2,6 +2,8 @@
 
 Vibe marketing platform for cohort builder-creators — public showcase + Studio MVP.
 
+Banterfolio showcases builder creators who use AI and coding to ship solution-focused apps.
+
 **Brand (locked):** Palette C *Proof & Pulse* + Logo 2 (`</>` mark)
 
 | Token | Hex |
@@ -23,12 +25,11 @@ Vibe marketing platform for cohort builder-creators — public showcase + Studio
 
 ### Surfaces
 
-- `/` — public multi-profile showcase (existing localStorage profiles)
-- `/login`, `/signup` — auth (Supabase) or local Studio session
-- `/studio` — authenticated workspace
-  - `/studio/brand` — brand profile + project cards
-  - `/studio/captions` — AI caption generator
-  - `/studio/calendar` — draft content calendar (dates, not live publish)
+- `/` — cohort dashboard (weekly sprint story)
+- `/profiles` — creator profile builder with save progress
+- `/explore`, `/captions`, `/scheduler` — projects, AI captions, post scheduler
+- `/settings` — theme, focus music, preferences
+- `/login`, `/signup`, `/studio` — auth + Studio workspace
 
 ### Deferred
 
@@ -42,7 +43,7 @@ cp .env.example .env.local   # optional — leave empty for local Studio mode
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Use **Studio** in the header, then enter with local mode or Supabase credentials.
+Open [http://localhost:3000](http://localhost:3000).
 
 ## Supabase setup
 
