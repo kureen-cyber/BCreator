@@ -134,14 +134,31 @@ function loadProfilesFromLocalStorage(): ShowcaseProfile[] {
 export async function loadProfiles(): Promise<ShowcaseProfile[]> {
   if (typeof window === "undefined") return [];
 
+  const { fetchCloudProfiles, mergeCloudAndLocal } = await import(
+    "@/lib/showcase-cloud"
+  );
+
   const fromIdb = await idbGetProfiles();
+  const local = (fromIdb ?? loadProfilesFromLocalStorage()).map(
+    ensureProjectSlots,
+  );
+
+  const cloud = await fetchCloudProfiles();
+  if (cloud) {
+    const merged = mergeCloudAndLocal(
+      cloud.map(ensureProjectSlots),
+      local,
+    );
+    await idbSetProfiles(merged);
+    return merged;
+  }
+
   if (fromIdb) return fromIdb.map(ensureProjectSlots);
 
-  const fromLs = loadProfilesFromLocalStorage();
-  if (fromLs.length > 0) {
-    await idbSetProfiles(fromLs);
+  if (local.length > 0) {
+    await idbSetProfiles(local);
   }
-  return fromLs;
+  return local;
 }
 
 export async function saveProfiles(
@@ -170,7 +187,25 @@ export async function saveProfiles(
     // IndexedDB is the source of truth for media-heavy profiles.
   }
 
-  return idbResult;
+  const { pushCloudProfiles } = await import("@/lib/showcase-cloud");
+  const { isSupabaseConfigured } = await import("@/lib/supabase/config");
+
+  if (isSupabaseConfigured()) {
+    const cloudResult = await pushCloudProfiles(normalized);
+    if (!cloudResult.ok) {
+      return {
+        ok: false,
+        error: `Saved on this device, but cloud sync failed: ${cloudResult.error}`,
+      };
+    }
+    return {
+      ok: true,
+      at: idbResult.at,
+      synced: true,
+    };
+  }
+
+  return { ...idbResult, synced: false };
 }
 
 export function profileCompleteness(profile: ShowcaseProfile): number {

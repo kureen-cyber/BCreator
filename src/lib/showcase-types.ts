@@ -27,5 +27,5 @@ export const MIN_PROJECT_SLOTS = 3;
 export const MAX_PROFILES = 64;
 
 export type SaveProfilesResult =
-  | { ok: true; at: string }
+  | { ok: true; at: string; synced?: boolean }
   | { ok: false; error: string };

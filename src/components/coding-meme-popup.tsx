@@ -1,39 +1,53 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { CODING_MEMES } from "@/lib/coding-memes";
 
-const INTERVAL_MS = 28_000;
+const INTERVAL_MS = 3 * 60 * 1000; // every 3 minutes
+const VISIBLE_MS = 20 * 1000; // stay 20 seconds
 
 export function CodingMemePopup() {
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
+  const hideTimerRef = useRef<number | null>(null);
+
+  function pickNextIndex(current: number) {
+    let next = Math.floor(Math.random() * CODING_MEMES.length);
+    if (next === current) next = (next + 1) % CODING_MEMES.length;
+    return next;
+  }
+
+  function clearHideTimer() {
+    if (hideTimerRef.current !== null) {
+      window.clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = null;
+    }
+  }
+
+  function showMeme(nextIndex?: number) {
+    setIndex((current) => nextIndex ?? pickNextIndex(current));
+    setVisible(true);
+    clearHideTimer();
+    hideTimerRef.current = window.setTimeout(() => {
+      setVisible(false);
+      hideTimerRef.current = null;
+    }, VISIBLE_MS);
+  }
 
   useEffect(() => {
-    const start = window.setTimeout(() => {
-      setIndex(Math.floor(Math.random() * CODING_MEMES.length));
-      setVisible(true);
-    }, 4500);
-
     const tick = window.setInterval(() => {
-      setIndex((current) => {
-        let next = Math.floor(Math.random() * CODING_MEMES.length);
-        if (next === current) next = (next + 1) % CODING_MEMES.length;
-        return next;
-      });
-      setVisible(true);
-      setDismissed(false);
+      showMeme();
     }, INTERVAL_MS);
 
     return () => {
-      window.clearTimeout(start);
       window.clearInterval(tick);
+      clearHideTimer();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- mount-only schedule
   }, []);
 
-  if (dismissed || !visible) return null;
+  if (!visible) return null;
 
   const meme = CODING_MEMES[index] ?? CODING_MEMES[0];
 
@@ -49,7 +63,10 @@ export function CodingMemePopup() {
         </p>
         <button
           type="button"
-          onClick={() => setDismissed(true)}
+          onClick={() => {
+            clearHideTimer();
+            setVisible(false);
+          }}
           className="rounded p-0.5 text-[var(--bf-ink)]/80 hover:bg-white/30"
           aria-label="Dismiss meme"
         >
@@ -62,10 +79,7 @@ export function CodingMemePopup() {
         <button
           type="button"
           className="mt-3 text-xs font-medium text-[var(--bf-coral)] hover:underline"
-          onClick={() => {
-            setIndex((current) => (current + 1) % CODING_MEMES.length);
-            setVisible(true);
-          }}
+          onClick={() => showMeme()}
         >
           Next meme →
         </button>

@@ -24,6 +24,7 @@ import {
   suggestStatus,
 } from "@/lib/showcase-store";
 import { MAX_PROFILES, type ShowcaseProfile } from "@/lib/showcase-types";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { cn } from "@/lib/utils";
 
 type SaveState =
@@ -38,9 +39,11 @@ export function BanterfolioProfiles() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const [saveState, setSaveState] = useState<SaveState>({ kind: "idle" });
+  const [cloudSynced, setCloudSynced] = useState(false);
   const videoInputId = useId();
   const profilesRef = useRef(profiles);
   profilesRef.current = profiles;
+  const cloudEnabled = isSupabaseConfigured();
 
   useEffect(() => {
     let cancelled = false;
@@ -78,6 +81,7 @@ export function BanterfolioProfiles() {
     setSaveState({ kind: "saving" });
     const result = await saveProfiles(profilesRef.current);
     if (result.ok) {
+      setCloudSynced(Boolean(result.synced));
       setSaveState({ kind: "saved", at: result.at });
     } else {
       setSaveState({ kind: "error", message: result.error });
@@ -238,8 +242,20 @@ export function BanterfolioProfiles() {
           {saveState.kind === "dirty" &&
             "Unsaved changes — auto-saves shortly, or click Save progress."}
           {saveState.kind === "saved" &&
-            `Progress saved locally ${new Date(saveState.at).toLocaleTimeString()}. Come back anytime on this browser.`}
+            (cloudSynced
+              ? `Synced to cloud ${new Date(saveState.at).toLocaleTimeString()} — visible on phone and other browsers.`
+              : cloudEnabled
+                ? `Saved ${new Date(saveState.at).toLocaleTimeString()}.`
+                : `Saved on this device only ${new Date(saveState.at).toLocaleTimeString()}. Cloud sync needs Supabase env on Vercel to show on mobile.`)}
           {saveState.kind === "error" && saveState.message}
+        </div>
+      )}
+
+      {!cloudEnabled && hydrated && (
+        <div className="border-b border-[color-mix(in_oklab,var(--bf-sun)_40%,transparent)] bg-[color-mix(in_oklab,var(--bf-sun)_14%,var(--bf-surface))] px-5 py-2 text-xs text-[var(--bf-ink)]">
+          Profiles are stored in this browser. A profile created on desktop will
+          not appear on mobile until cloud sync is enabled (Supabase keys on
+          Vercel + run the showcase_profiles SQL).
         </div>
       )}
 
