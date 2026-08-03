@@ -20,7 +20,8 @@ type YtPlayer = {
   mute: () => void;
   unMute: () => void;
   setVolume: (n: number) => void;
-  loadVideoById: (id: string) => void;
+  loadVideoById: (opts: string | { videoId: string; startSeconds?: number }) => void;
+  seekTo: (seconds: number, allowSeekAhead: boolean) => void;
   getPlayerState: () => number;
 };
 
@@ -129,10 +130,12 @@ export function GlobalFocusMusic() {
     void loadYouTubeApi().then(() => {
       if (cancelled || !hostRef.current || !window.YT?.Player) return;
 
-      const videoId = getFocusGenre(genreId).youtubeId;
+      const genreConfig = getFocusGenre(genreId);
+      const videoId = genreConfig.youtubeId;
+      const startSeconds = genreConfig.startSeconds ?? 0;
 
       if (playerRef.current && readyRef.current) {
-        playerRef.current.loadVideoById(videoId);
+        playerRef.current.loadVideoById({ videoId, startSeconds });
         playerRef.current.setVolume(FOCUS_MUSIC_VOLUME);
         if (mutedRef.current) playerRef.current.mute();
         else playerRef.current.unMute();
@@ -157,11 +160,15 @@ export function GlobalFocusMusic() {
           playsinline: 1,
           loop: 1,
           playlist: videoId,
+          start: startSeconds,
         },
         events: {
           onReady: (event) => {
             readyRef.current = true;
             event.target.setVolume(FOCUS_MUSIC_VOLUME);
+            if (startSeconds > 0) {
+              event.target.seekTo(startSeconds, true);
+            }
             if (mutedRef.current) event.target.mute();
             else event.target.unMute();
             event.target.playVideo();
@@ -287,7 +294,7 @@ export function GlobalFocusMusic() {
               {genre.label}
             </p>
             <p className="truncate text-[10px] text-[var(--bf-steel)]">
-              Plays on every page · vol {FOCUS_MUSIC_VOLUME}%
+              Music start · skip intro · vol {FOCUS_MUSIC_VOLUME}%
             </p>
           </div>
           <button

@@ -124,23 +124,6 @@ export default function SettingsPage() {
               </button>
             </div>
           </section>
-
-          <label className="flex items-start justify-between gap-4 rounded-2xl border border-[color-mix(in_oklab,var(--bf-ink)_12%,transparent)] bg-[var(--bf-surface)] p-5">
-            <span>
-              <span className="block text-sm font-medium text-[var(--bf-ink)]">
-                Coding meme popups
-              </span>
-              <span className="mt-0.5 block text-xs text-[var(--bf-steel)]">
-                Bottom-right corner drops ~50 rotating coding memes.
-              </span>
-            </span>
-            <input
-              type="checkbox"
-              checked={settings.memePopups}
-              onChange={(e) => update({ memePopups: e.target.checked })}
-              className="mt-1 h-4 w-4 accent-[var(--bf-coral)]"
-            />
-          </label>
         </div>
       )}
 

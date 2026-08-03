@@ -3,14 +3,27 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { CalendarDays, LogOut, Sparkles, UserRound } from "lucide-react";
+import {
+  CalendarDays,
+  HeartHandshake,
+  LayoutDashboard,
+  LogOut,
+  Sparkles,
+  UserRound,
+  Users,
+} from "lucide-react";
 import { BANTERFOLIO } from "@/lib/banterfolio-brand";
+import { endDemoSession, hasDemoSession } from "@/lib/demo-session";
 import { endLocalSession } from "@/lib/local-session";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { cn } from "@/lib/utils";
+import { useEffect, useState } from "react";
 
 const NAV = [
+  { href: "/studio", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { href: "/studio/brand", label: "Brand", icon: UserRound },
+  { href: "/profiles", label: "Profiles", icon: Users },
+  { href: "/studio/interest", label: "Interest", icon: HeartHandshake },
   { href: "/studio/captions", label: "Captions", icon: Sparkles },
   { href: "/studio/calendar", label: "Calendar", icon: CalendarDays },
 ] as const;
@@ -18,9 +31,15 @@ const NAV = [
 export function StudioShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const [demo, setDemo] = useState(false);
+
+  useEffect(() => {
+    setDemo(hasDemoSession());
+  }, []);
 
   async function signOut() {
     endLocalSession();
+    endDemoSession();
     if (isSupabaseConfigured()) {
       try {
         const { createClient } = await import("@/lib/supabase/client");
@@ -35,6 +54,14 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bf-paper)]">
+      {demo && (
+        <div className="border-b border-[color-mix(in_oklab,var(--bf-sun)_45%,transparent)] bg-[color-mix(in_oklab,var(--bf-sun)_16%,var(--bf-surface))] px-5 py-2 text-center text-xs text-[var(--bf-ink)]">
+          Reviewer demo mode — Studio is unlocked without signup.{" "}
+          <Link href="/demo" className="underline">
+            Demo home
+          </Link>
+        </div>
+      )}
       <header className="flex flex-wrap items-center gap-4 border-b border-[color-mix(in_oklab,var(--bf-ink)_12%,transparent)] px-5 py-4">
         <Link href="/studio" className="flex min-w-0 items-center gap-3">
           <Image
@@ -50,14 +77,17 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
               Studio
             </p>
             <p className="truncate text-xs text-[var(--bf-steel)]">
-              Brand · captions · calendar
+              Profiles · interest · captions · calendar
             </p>
           </div>
         </Link>
 
         <nav className="ml-auto flex flex-wrap items-center gap-1">
-          {NAV.map(({ href, label, icon: Icon }) => {
-            const active = pathname === href || pathname.startsWith(`${href}/`);
+          {NAV.map(({ href, label, icon: Icon, ...rest }) => {
+            const exact = "exact" in rest && rest.exact;
+            const active = exact
+              ? pathname === href
+              : pathname === href || pathname.startsWith(`${href}/`);
             return (
               <Link
                 key={href}

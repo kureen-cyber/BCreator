@@ -27,17 +27,18 @@ Banterfolio showcases builder creators who use AI and coding to ship solution-fo
 
 ### Surfaces
 
-- `/` — cohort dashboard (weekly sprint story)
-- `/profiles` — creator profile builder with save progress + cloud sync
-- `/explore`, `/captions`, `/scheduler` — projects, AI captions, post scheduler
-- `/settings` — theme, focus music, meme popups, preferences
-- `/login`, `/signup`, `/studio` — auth + Studio workspace
+- `/` — public cohort dashboard (weekly sprint story + PM status)
+- `/profiles`, `/explore`, `/partners` — public roster, projects, hire intros
+- `/demo` — reviewer Studio tour without signup
+- `/login`, `/signup`, `/studio` — cohort Studio (profiles, interest, captions, calendar)
+- `/captions`, `/scheduler`, `/settings` — public tools + preferences
 
 ### Recent updates
 
-- Showcase profiles sync to Supabase (`showcase_profiles`) so saves can appear on mobile/other browsers
-- Coding memes appear every **3 minutes**, stay **20 seconds**, then auto-hide
-- Site-wide focus music at reduced volume across routes
+- Cohort profiles seeded from `rogerSuperBuilderAlpha/hult-cohort-program/submissions`
+- Showcase sync via Supabase (`showcase_profiles`) for cross-device viewing
+- Studio interest inbox for partner intros + contact notes
+- Focus music skips track intros (`startSeconds`) and plays site-wide at low volume
 
 ### Deferred
 

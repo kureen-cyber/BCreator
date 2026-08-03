@@ -57,28 +57,22 @@ export function CohortDashboard() {
               See the sprint
             </Link>
             <Link
-              href="/captions"
-              className="rounded-full border border-white/35 bg-white/10 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/18"
-            >
-              AI captions
-            </Link>
-            <Link
-              href="/scheduler"
-              className="rounded-full border border-white/35 bg-white/10 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/18"
-            >
-              Post scheduler
-            </Link>
-            <Link
-              href="/partners"
-              className="rounded-full border border-white/35 bg-white/10 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/18"
-            >
-              Partners
-            </Link>
-            <Link
               href="/profiles"
-              className="rounded-full border border-transparent px-5 py-2.5 text-sm font-medium text-white/85 transition hover:text-white"
+              className="rounded-full border border-white/35 bg-white/10 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/18"
             >
               Meet creators
+            </Link>
+            <Link
+              href="/demo"
+              className="rounded-full border border-white/35 bg-white/10 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/18"
+            >
+              Reviewer demo
+            </Link>
+            <Link
+              href="/login"
+              className="rounded-full border border-transparent px-5 py-2.5 text-sm font-medium text-white/85 transition hover:text-white"
+            >
+              Cohort Studio
             </Link>
           </div>
         </div>

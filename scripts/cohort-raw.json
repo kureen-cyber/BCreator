@@ -1,0 +1,618 @@
+[
+  {
+    "handle": "@alaskalam",
+    "displayName": "Alaskalam",
+    "projects": [
+      {
+        "idKey": "alaskalam-p2",
+        "weekOrder": 2,
+        "title": "Mindful Communications",
+        "summary": "(Summer Pilot 2026, Project 2 — internal comms platform).",
+        "link": "https://mindfulcommshult.streamlit.app/",
+        "submission": "alaskalam-project-2.md"
+      }
+    ]
+  },
+  {
+    "handle": "@arjun-singh2127",
+    "displayName": "Arjun Singh2127",
+    "projects": [
+      {
+        "idKey": "arjun-singh2127-p1",
+        "weekOrder": 1,
+        "title": "https://helm-web-neon.vercel.app",
+        "summary": "Helm is a multi-tenant project-management platform for both personal and",
+        "link": "https://helm-web-neon.vercel.app",
+        "submission": "arjun-singh2127-project-1.md"
+      },
+      {
+        "idKey": "arjun-singh2127-p2",
+        "weekOrder": 2,
+        "title": "Groups",
+        "summary": "Link UP is a Discord-style communication platform. Spaces are Groups,",
+        "link": "https://comms-arjun-singh2127.vercel.app",
+        "submission": "arjun-singh2127-project-2.md"
+      }
+    ]
+  },
+  {
+    "handle": "@artira",
+    "displayName": "Artira",
+    "projects": [
+      {
+        "idKey": "artira-p1",
+        "weekOrder": 1,
+        "title": "PM platform",
+        "summary": "Summer Pilot 2026, Project 1 — PM platform.",
+        "link": "https://pm-artira-azure.vercel.app",
+        "submission": "artira-project-1.md"
+      },
+      {
+        "idKey": "artira-p2",
+        "weekOrder": 2,
+        "title": "Communications app",
+        "summary": "Summer Pilot 2026, Project 2 — Internal communications platform.",
+        "link": "https://cohort-comms-rho.vercel.app",
+        "submission": "artira-project-2.md"
+      }
+    ]
+  },
+  {
+    "handle": "@celiciakitty",
+    "displayName": "Celiciakitty",
+    "projects": [
+      {
+        "idKey": "celiciakitty-p1",
+        "weekOrder": 1,
+        "title": "Anovia",
+        "summary": "Built Anovia, an AI-powered project management platform designed around motivation, sustainable productivity, and team progress.",
+        "link": "https://anovia.vercel.app/",
+        "submission": "celiciakitty-creator-project-1.md"
+      }
+    ]
+  },
+  {
+    "handle": "@CodingWCal",
+    "displayName": "CodingWCal",
+    "projects": [
+      {
+        "idKey": "codingwcal-p1",
+        "weekOrder": 1,
+        "title": "PM platform",
+        "summary": "*Production URL: https://forth-bice.vercel.app",
+        "link": "https://forth-bice.vercel.app",
+        "submission": "CodingWCal-project-1.md"
+      },
+      {
+        "idKey": "codingwcal-p2",
+        "weekOrder": 2,
+        "title": "Calvin V.",
+        "summary": "*Calvin V. · Hult Cohort Developer Program · Summer 2026 · Project 2 (Cohort communications platform)",
+        "link": "https://commons-9pxt.onrender.com",
+        "submission": "CodingWCal-project-2.md"
+      }
+    ]
+  },
+  {
+    "handle": "@divyaprakash04",
+    "displayName": "Divyaprakash04",
+    "projects": [
+      {
+        "idKey": "divyaprakash04-p1",
+        "weekOrder": 1,
+        "title": "PM platform",
+        "summary": "[https://github.com/DivyaPrakash04/hult-cohort-program-CursorSummer2026](https://github.com/DivyaPrakash04/hult-cohort-program-CursorSummer2026)",
+        "link": "https://ourvelocity.vercel.app/",
+        "submission": "divyaprakash04-project-1.md"
+      }
+    ]
+  },
+  {
+    "handle": "@frankgomezdev",
+    "displayName": "Frankgomezdev",
+    "projects": [
+      {
+        "idKey": "frankgomezdev-p1",
+        "weekOrder": 1,
+        "title": "PM platform",
+        "summary": "Cohort PM — a project management tool for the summer26 cohort, built so the standard it's judged by is how motivational it is.",
+        "link": "https://pm-frankgomezdev.vercel.app/",
+        "submission": "frankgomezdev-project-1.md"
+      }
+    ]
+  },
+  {
+    "handle": "@gge513",
+    "displayName": "Gge513",
+    "projects": [
+      {
+        "idKey": "gge513-p1",
+        "weekOrder": 1,
+        "title": "PM platform",
+        "summary": "Whose Ball, a project management platform built on one bet: make meaningful progress easier to see than unfinished work, and make the next useful action easier to choose than avoidance.",
+        "link": "https://whose-ball.vercel.app",
+        "submission": "gge513-project-1.md"
+      },
+      {
+        "idKey": "gge513-p2",
+        "weekOrder": 2,
+        "title": "Communications app",
+        "summary": "Tavern, an internal communications platform built on one bet: a cohort of strangers doesn't need another place to move messages, it needs a place to build understanding. The app is a tavern; the AI is",
+        "link": "https://tavern-cohort.vercel.app",
+        "submission": "gge513-project-2.md"
+      }
+    ]
+  },
+  {
+    "handle": "@godwinkamau",
+    "displayName": "Godwinkamau",
+    "projects": [
+      {
+        "idKey": "godwinkamau-p1",
+        "weekOrder": 1,
+        "title": "PM platform",
+        "summary": "Summer Pilot 2026, Project 1 — PM platform.",
+        "link": "https://hult-cohort-pm-project.vercel.app",
+        "submission": "godwinkamau-project-1.md"
+      },
+      {
+        "idKey": "godwinkamau-p2",
+        "weekOrder": 2,
+        "title": "Forth Tavern (Ye Olde Tavern)",
+        "summary": "Repository: https://github.com/godwinKamau/forth",
+        "link": "https://forth-bice.vercel.app",
+        "submission": "godwinkamau-project-2.md"
+      }
+    ]
+  },
+  {
+    "handle": "@jayyyw34",
+    "displayName": "Jayyyw34",
+    "projects": [
+      {
+        "idKey": "jayyyw34-p1",
+        "weekOrder": 1,
+        "title": "PM platform",
+        "summary": "Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.",
+        "link": "https://github.com/vercel/next.js",
+        "submission": "jayyyw34-project-1"
+      }
+    ]
+  },
+  {
+    "handle": "@jiaxinaspenlin",
+    "displayName": "Jiaxinaspenlin",
+    "projects": [
+      {
+        "idKey": "jiaxinaspenlin-p1",
+        "weekOrder": 1,
+        "title": "PM platform",
+        "summary": "Summer Pilot 2026 — Project 1 submission from the cohort program.",
+        "link": "https://grow-sprout-liart.vercel.app/",
+        "submission": "jiaxinaspenlin-dotcom-project-1.md"
+      },
+      {
+        "idKey": "jiaxinaspenlin-p2",
+        "weekOrder": 2,
+        "title": "Ember",
+        "summary": "*Ember — a multi-tenant cohort communications platform (*“where conversations turn into action”*), built Python-first with FastAPI, HTMX, and PostgreSQL as a single service.",
+        "link": "https://ember-iia4.onrender.com",
+        "submission": "jiaxinaspenlin-dotcom-project-2.md"
+      }
+    ]
+  },
+  {
+    "handle": "@jj-javascript",
+    "displayName": "Jj Javascript",
+    "projects": [
+      {
+        "idKey": "jj-javascript-p2",
+        "weekOrder": 2,
+        "title": "Justin Jimenez",
+        "summary": "*Justin Jimenez · Hult Cohort Developer Program · Summer 2026 · Project 2 (Internal communications platform)",
+        "link": "https://archivist-blue.vercel.app",
+        "submission": "jj-javascript-project-2.md"
+      }
+    ]
+  },
+  {
+    "handle": "@joes9987",
+    "displayName": "Joes9987",
+    "projects": [
+      {
+        "idKey": "joes9987-p1",
+        "weekOrder": 1,
+        "title": "EudaPM",
+        "summary": "Summer Pilot 2026, Project 1 — EudaPM (cohort project management platform).",
+        "link": "https://pm-joes9987.vercel.app",
+        "submission": "joes9987-project-1.md"
+      },
+      {
+        "idKey": "joes9987-p2",
+        "weekOrder": 2,
+        "title": "EudaChat",
+        "summary": "Summer Pilot 2026, Project 2 — EudaChat (internal communications platform).",
+        "link": "https://comms-joes9987.vercel.app",
+        "submission": "joes9987-project-2.md"
+      }
+    ]
+  },
+  {
+    "handle": "@josie-ctrl",
+    "displayName": "Josie Ctrl",
+    "projects": [
+      {
+        "idKey": "josie-ctrl-p1",
+        "weekOrder": 1,
+        "title": "PM platform",
+        "summary": "Summer Pilot 2026 — Project 1 submission from the cohort program.",
+        "link": "https://projectmanagement-five-eta.vercel.app/",
+        "submission": "josie-ctrl.md"
+      }
+    ]
+  },
+  {
+    "handle": "@kiaracaesar5627",
+    "displayName": "Kiaracaesar5627",
+    "projects": [
+      {
+        "idKey": "kiaracaesar5627-p1",
+        "weekOrder": 1,
+        "title": "workspaces",
+        "summary": "A fully customizable project-management platform for the Hult Cohort Developer",
+        "link": "https://pilot-hult-pm.vercel.app",
+        "submission": "kiaracaesar5627-project-1"
+      },
+      {
+        "idKey": "kiaracaesar5627-p2",
+        "weekOrder": 2,
+        "title": "Communications app",
+        "summary": "Focused cohort chat for the Hult Cohort Developer Program Summer Pilot 2026.",
+        "link": "https://pilot-hult-comms.vercel.app",
+        "submission": "kiaracaesar5627-project-2"
+      }
+    ]
+  },
+  {
+    "handle": "@kperpignant",
+    "displayName": "Kperpignant",
+    "projects": [
+      {
+        "idKey": "kperpignant-p1",
+        "weekOrder": 1,
+        "title": "Convex",
+        "summary": "Summer Pilot 2026, Project 1 — PM platform with agentic bug triage.",
+        "link": "https://nidora-one.vercel.app",
+        "submission": "kperpignant-project-1.md"
+      },
+      {
+        "idKey": "kperpignant-p2",
+        "weekOrder": 2,
+        "title": "BuddyWire",
+        "summary": "*BuddyWire — AIM-inspired instant messenger for the Hult Cohort Summer Pilot 2026.",
+        "link": "https://buddywire.vercel.app",
+        "submission": "kperpignant-project-2.md"
+      }
+    ]
+  },
+  {
+    "handle": "@kureen-cyber",
+    "displayName": "Kureen Cyber",
+    "projects": [
+      {
+        "idKey": "kureen-cyber-p1",
+        "weekOrder": 1,
+        "title": "Projects:",
+        "summary": "Summer Pilot 2026, Project 1 - PM platform.",
+        "link": "https://pm-tool-hult-cohort-4.vercel.app/",
+        "submission": "kureen-cyber-project-1.md"
+      },
+      {
+        "idKey": "kureen-cyber-p2",
+        "weekOrder": 2,
+        "title": "Banter",
+        "summary": "*Banter — production cohort communications for the Hult pilot: channels, DMs, threads, notifications, Banterlina research assistant, and dual Banter / Firebase (PM) auth linked by GitHub handle.",
+        "link": "https://banter-kureen-cyber.vercel.app",
+        "submission": "kureen-cyber-project-2.md"
+      },
+      {
+        "idKey": "kureen-cyber-p3",
+        "weekOrder": 3,
+        "title": "Banterfolio",
+        "summary": "Project 3 — vibe marketing showcase for the cohort: profiles, partners, and Studio.",
+        "link": "https://banterfolio.vercel.app/",
+        "submission": "kureen-cyber-project-3 (Banterfolio)"
+      }
+    ]
+  },
+  {
+    "handle": "@lorra-v",
+    "displayName": "Lorra V",
+    "projects": [
+      {
+        "idKey": "lorra-v-p1",
+        "weekOrder": 1,
+        "title": "Live app:",
+        "summary": "*Live app: https://mission-control-sandy-phi.vercel.app/",
+        "link": "https://mission-control-sandy-phi.vercel.app/",
+        "submission": "lorra-v-project-1"
+      },
+      {
+        "idKey": "lorra-v-p2",
+        "weekOrder": 2,
+        "title": "From Conversation to Coordination",
+        "summary": "*From Conversation to Coordination — Hult Cohort Developer Program, Phase 1 Project 2 (internal communications platform).",
+        "link": "https://conexus-rust.vercel.app",
+        "submission": "lorra-v-project-2"
+      }
+    ]
+  },
+  {
+    "handle": "@lvcasmadeit",
+    "displayName": "Lvcasmadeit",
+    "projects": [
+      {
+        "idKey": "lvcasmadeit-p1",
+        "weekOrder": 1,
+        "title": "Mast",
+        "summary": "Summer Pilot 2026, Project 1 — Mast (team production management for the cohort).",
+        "link": "https://mast-six.vercel.app",
+        "submission": "lvcasmadeit-project-1.md"
+      },
+      {
+        "idKey": "lvcasmadeit-p2",
+        "weekOrder": 2,
+        "title": "teamwrk",
+        "summary": "Summer Pilot 2026, Project 2 — teamwrk (internal communications for the cohort).",
+        "link": "https://teamwrk-gamma.vercel.app",
+        "submission": "lvcasmadeit-project-2.md"
+      }
+    ]
+  },
+  {
+    "handle": "@mitchelldante99",
+    "displayName": "Mitchelldante99",
+    "projects": [
+      {
+        "idKey": "mitchelldante99-p1",
+        "weekOrder": 1,
+        "title": "PM platform",
+        "summary": "Summer Pilot 2026, Project 1 — multi-user PM platform for the cohort.",
+        "link": "https://pm-tool-eight-psi.vercel.app/",
+        "submission": "mitchelldante99-create-project-1.md"
+      },
+      {
+        "idKey": "mitchelldante99-p2",
+        "weekOrder": 2,
+        "title": "Open source:",
+        "summary": "Hult Hub is the internal communications platform for the Hult Cohort Developer Program Summer Pilot 2026. It is built with Next.js, Supabase, and Vercel-friendly server/browser clients.",
+        "link": "https://site-nine-rouge-68.vercel.app/start",
+        "submission": "mitchelldante99-create-project-2"
+      }
+    ]
+  },
+  {
+    "handle": "@nikjain15",
+    "displayName": "Nikjain15",
+    "projects": [
+      {
+        "idKey": "nikjain15-p1",
+        "weekOrder": 1,
+        "title": "Project 1 · [@nikjain15](https://github.com/nikjain15)",
+        "summary": "*Project 1 · [@nikjain15](https://github.com/nikjain15) · Hult Cohort Developer Program, Summer Pilot 2026",
+        "link": "https://pulsecohort.vercel.app",
+        "submission": "nikjain15-project-1"
+      },
+      {
+        "idKey": "nikjain15-p2",
+        "weekOrder": 2,
+        "title": "Your cohort, in sync.",
+        "summary": "*Your cohort, in sync. A real-time comms platform where a cohort talks, recognizes the people who",
+        "link": "https://rally-nikjain15.vercel.app",
+        "submission": "nikjain15-project-2"
+      }
+    ]
+  },
+  {
+    "handle": "@paramjeet-singh-neu",
+    "displayName": "Paramjeet Singh Neu",
+    "projects": [
+      {
+        "idKey": "paramjeet-singh-neu-p1",
+        "weekOrder": 1,
+        "title": "Confirm email",
+        "summary": "ShipVote is a React 19 project-management platform that combines a shared",
+        "link": "https://ship-vote-rosy.vercel.app/",
+        "submission": "paramjeet-singh-neu-project-1.md"
+      }
+    ]
+  },
+  {
+    "handle": "@priyanshshahh",
+    "displayName": "Priyanshshahh",
+    "projects": [
+      {
+        "idKey": "priyanshshahh-p1",
+        "weekOrder": 1,
+        "title": "Keel",
+        "summary": "*Keel — motivation-first project management for Hult Cohort Summer Pilot 2026.",
+        "link": "https://keel-pm.vercel.app",
+        "submission": "priyanshshahh-project-1.md"
+      },
+      {
+        "idKey": "priyanshshahh-p2",
+        "weekOrder": 2,
+        "title": "Open `/demo` and you can",
+        "summary": "Summer Pilot 2026, Project 2 — Internal communications platform.",
+        "link": "https://cohort-comms-phi.vercel.app",
+        "submission": "priyanshshahh-project-2.md"
+      }
+    ]
+  },
+  {
+    "handle": "@r3s0lv343vr",
+    "displayName": "R3s0lv343vr",
+    "projects": [
+      {
+        "idKey": "r3s0lv343vr-p1",
+        "weekOrder": 1,
+        "title": "Transaction pooler :6543",
+        "summary": "Summer Pilot 2026, Project 1 — PM platform (Phase 1).",
+        "link": "https://pm-r3s0lv343vr.vercel.app",
+        "submission": "r3s0lv343vr-project-1.md"
+      },
+      {
+        "idKey": "r3s0lv343vr-p2",
+        "weekOrder": 2,
+        "title": "Lnq",
+        "summary": "*Lnq — Zulip-class async-first cohort communication.",
+        "link": "https://lnq-eight.vercel.app",
+        "submission": "r3s0lv343vr-project-2.md"
+      }
+    ]
+  },
+  {
+    "handle": "@ramyatolety",
+    "displayName": "Ramyatolety",
+    "projects": [
+      {
+        "idKey": "ramyatolety-p1",
+        "weekOrder": 1,
+        "title": "Reviewer login",
+        "summary": "Summer Pilot 2026, Project 1 — PM platform (\"Waypoint\").",
+        "link": "https://pm-ramyatolety.vercel.app",
+        "submission": "ramyatolety-project-1.md"
+      },
+      {
+        "idKey": "ramyatolety-p2",
+        "weekOrder": 2,
+        "title": "Beacon",
+        "summary": "*Beacon — the cohort's internal comms platform, themed as a network of signal fires along a",
+        "link": "https://beacon-ramyatolety.vercel.app",
+        "submission": "ramyatolety-project-2.md"
+      }
+    ]
+  },
+  {
+    "handle": "@raven-dubgub",
+    "displayName": "Raven Dubgub",
+    "projects": [
+      {
+        "idKey": "raven-dubgub-p1",
+        "weekOrder": 1,
+        "title": "Joshua Scotland",
+        "summary": "*Joshua Scotland · Hult Cohort Developer Program · Summer 2026 · Project 1 (PM platform)",
+        "link": "https://pm-raven-dubgub.vercel.app",
+        "submission": "raven-dubgub-project-1.md"
+      },
+      {
+        "idKey": "raven-dubgub-p2",
+        "weekOrder": 2,
+        "title": "Joshua Scotland",
+        "summary": "*Joshua Scotland ┬À Hult Cohort Developer Program ┬À Summer 2026 ┬À Project 2 (Internal communications platform)",
+        "link": "https://comms-raven-dubgub.vercel.app",
+        "submission": "raven-dubgub-project-2.md"
+      }
+    ]
+  },
+  {
+    "handle": "@rebekah-dev",
+    "displayName": "Rebekah Dev",
+    "projects": [
+      {
+        "idKey": "rebekah-dev-p1",
+        "weekOrder": 1,
+        "title": "PM platform",
+        "summary": "Project management platform for the Hult Cohort Developer Program (Summer 2026, Phase 1 · Project 1).",
+        "link": "",
+        "submission": "rebekah-dev-project-1"
+      }
+    ]
+  },
+  {
+    "handle": "@rogersuperbuilderalpha",
+    "displayName": "Rogersuperbuilderalpha",
+    "projects": [
+      {
+        "idKey": "rogersuperbuilderalpha-p2",
+        "weekOrder": 2,
+        "title": "Communications app",
+        "summary": "E2E test submission (Summer Pilot 2026, Project 2 — internal comms platform).",
+        "link": "https://site-nine-rouge-68.vercel.app",
+        "submission": "rogersuperbuilderalpha-project-2.md"
+      },
+      {
+        "idKey": "rogersuperbuilderalpha-p3",
+        "weekOrder": 3,
+        "title": "Public showcase",
+        "summary": "E2E test submission (Summer Pilot 2026, Project 3 — public showcase platform).",
+        "link": "https://site-nine-rouge-68.vercel.app",
+        "submission": "rogersuperbuilderalpha-project-3.md"
+      }
+    ]
+  },
+  {
+    "handle": "@solzco1",
+    "displayName": "Solzco1",
+    "projects": [
+      {
+        "idKey": "solzco1-p2",
+        "weekOrder": 2,
+        "title": "Communications app",
+        "summary": "*Production URL: _(set after Vercel deploy — Root Directory: `submissions/solzco1-project-2`)_",
+        "link": "https://forth-bice.vercel.app/",
+        "submission": "solzco1-project-2.md"
+      }
+    ]
+  },
+  {
+    "handle": "@studmuffin01",
+    "displayName": "Studmuffin01",
+    "projects": [
+      {
+        "idKey": "studmuffin01-p1",
+        "weekOrder": 1,
+        "title": "PM platform",
+        "summary": "Summer Pilot 2026, Project 1 — INITIARA.",
+        "link": "https://initiara-nu8pzufah-rawle.vercel.app",
+        "submission": "studmuffin01-project-1.md"
+      }
+    ]
+  },
+  {
+    "handle": "@SuperCUDA",
+    "displayName": "SuperCUDA",
+    "projects": [
+      {
+        "idKey": "supercuda-p1",
+        "weekOrder": 1,
+        "title": "PM platform",
+        "summary": "Repo: https://github.com/SuperCUDA/mergeboard",
+        "link": "https://mergeboard.vercel.app",
+        "submission": "supercuda-project-1.md"
+      }
+    ]
+  },
+  {
+    "handle": "@zukhriddingit",
+    "displayName": "Zukhriddingit",
+    "projects": [
+      {
+        "idKey": "zukhriddingit-p1",
+        "weekOrder": 1,
+        "title": "https://momentum-bay-two.vercel.app",
+        "summary": "Momentum is a motivation-first project-management platform for small teams. Its",
+        "link": "https://momentum-bay-two.vercel.app",
+        "submission": "zukhriddingit-project-1.md"
+      },
+      {
+        "idKey": "zukhriddingit-p2",
+        "weekOrder": 2,
+        "title": "The signal, not the noise.",
+        "summary": "<img src=\"assets/relay65-app-desktop.png\" alt=\"Relay 65 desktop workspace\" width=\"73%\" />",
+        "link": "",
+        "submission": "zukhriddingit-project-2"
+      }
+    ]
+  }
+]

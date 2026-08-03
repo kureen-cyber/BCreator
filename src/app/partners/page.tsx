@@ -1,12 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AppPageShell } from "@/components/app-page-shell";
 import { PmStatusStrip } from "@/components/pm-status-strip";
-import { COHORT_SEED_PROFILES } from "@/lib/cohort-seed";
+import { loadProfiles } from "@/lib/showcase-store";
+import type { ShowcaseProfile } from "@/lib/showcase-types";
 
 export default function PartnersPage() {
+  const [profiles, setProfiles] = useState<ShowcaseProfile[]>([]);
   const [partnerName, setPartnerName] = useState("");
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
@@ -16,9 +18,13 @@ export default function PartnersPage() {
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    void loadProfiles().then(setProfiles);
+  }, []);
+
   const publicCreators = useMemo(
-    () => COHORT_SEED_PROFILES.filter((p) => p.isPublic),
-    [],
+    () => profiles.filter((p) => p.isPublic !== false && p.handle.trim()),
+    [profiles],
   );
 
   async function onSubmit(e: React.FormEvent) {
@@ -147,7 +153,7 @@ export default function PartnersPage() {
             <input
               value={studentHandles}
               onChange={(e) => setStudentHandles(e.target.value)}
-              placeholder="@adachen, @jordanblake"
+              placeholder="@kureen-cyber, @joes9987"
               className="w-full rounded-lg border border-[color-mix(in_oklab,var(--bf-ink)_14%,transparent)] bg-[var(--bf-paper)] px-3 py-2 text-sm outline-none focus:border-[var(--bf-cyan)]"
             />
           </label>

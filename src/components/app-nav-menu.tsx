@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   CalendarClock,
   ChevronDown,
+  Clapperboard,
   FolderKanban,
   Handshake,
   LayoutDashboard,
@@ -22,6 +23,7 @@ const ITEMS = [
   { href: "/profiles", label: "Profiles", icon: Users },
   { href: "/explore", label: "Explore projects", icon: FolderKanban },
   { href: "/partners", label: "Partners", icon: Handshake },
+  { href: "/demo", label: "Demo", icon: Clapperboard },
   { href: "/captions", label: "AI captions", icon: Sparkles },
   { href: "/scheduler", label: "Post scheduler", icon: CalendarClock },
   { href: "/settings", label: "Settings", icon: Settings },

@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { CalendarDays, Sparkles, UserRound } from "lucide-react";
+import {
+  CalendarDays,
+  HeartHandshake,
+  Sparkles,
+  UserRound,
+  Users,
+} from "lucide-react";
 
 const CARDS = [
   {
@@ -7,6 +13,18 @@ const CARDS = [
     title: "Brand profile",
     body: "Voice, audience, handle, and project proof for captions.",
     icon: UserRound,
+  },
+  {
+    href: "/profiles",
+    title: "Edit showcase profiles",
+    body: "Update your public Banterfolio cards — privacy opt-out included.",
+    icon: Users,
+  },
+  {
+    href: "/studio/interest",
+    title: "Interest inbox",
+    body: "See partner intros and contact notes about your work.",
+    icon: HeartHandshake,
   },
   {
     href: "/studio/captions",
@@ -26,14 +44,14 @@ export default function StudioHomePage() {
   return (
     <div>
       <h1 className="font-[family-name:var(--font-display)] text-3xl text-[var(--bf-ink)]">
-        Banterfolio Studio
+        Creator dashboard
       </h1>
       <p className="mt-2 max-w-xl text-[var(--bf-steel)]">
-        MVP loop: set the brand → generate captions → park drafts on a calendar.
-        Live social publish and engagement are deferred.
+        Public visitors browse the showcase. Cohort members use Studio to edit
+        profiles, check hiring interest, and run the caption → calendar loop.
       </p>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-3">
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {CARDS.map(({ href, title, body, icon: Icon }) => (
           <Link
             key={href}

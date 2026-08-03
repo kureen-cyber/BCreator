@@ -146,6 +146,10 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           </>
         )}
         {" · "}
+        <Link href="/demo" className="text-[var(--bf-ink)] underline">
+          Reviewer demo
+        </Link>
+        {" · "}
         <Link href="/" className="text-[var(--bf-ink)] underline">
           Showcase
         </Link>

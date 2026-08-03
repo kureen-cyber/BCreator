@@ -139,6 +139,7 @@ export async function loadProfiles(): Promise<ShowcaseProfile[]> {
   const { fetchCloudProfiles, mergeCloudAndLocal } = await import(
     "@/lib/showcase-cloud"
   );
+  const { COHORT_SEED_PROFILES } = await import("@/lib/cohort-seed");
 
   const fromIdb = await idbGetProfiles();
   const local = (fromIdb ?? loadProfilesFromLocalStorage()).map(
@@ -146,21 +147,27 @@ export async function loadProfiles(): Promise<ShowcaseProfile[]> {
   );
 
   const cloud = await fetchCloudProfiles();
+  const withSeed = mergeCloudAndLocal(
+    COHORT_SEED_PROFILES.map(ensureProjectSlots),
+    local,
+  );
+
   if (cloud) {
     const merged = mergeCloudAndLocal(
       cloud.map(ensureProjectSlots),
-      local,
+      withSeed,
     );
     await idbSetProfiles(merged);
     return merged;
   }
 
-  if (fromIdb) return fromIdb.map(ensureProjectSlots);
-
-  if (local.length > 0) {
-    await idbSetProfiles(local);
+  if (local.length === 0) {
+    await idbSetProfiles(withSeed);
+    return withSeed;
   }
-  return local;
+
+  await idbSetProfiles(withSeed);
+  return withSeed;
 }
 
 export async function saveProfiles(

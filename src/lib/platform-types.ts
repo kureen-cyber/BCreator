@@ -58,3 +58,4 @@ export const BRAND_STORAGE_KEY = "banterfolio-brand-v1";
 export const DRAFTS_STORAGE_KEY = "banterfolio-drafts-v1";
 export const LOCAL_SESSION_KEY = "banterfolio-local-session";
 export const LOCAL_SESSION_COOKIE = "banterfolio-local";
+export const DEMO_SESSION_COOKIE = "banterfolio-demo";

@@ -5,7 +5,6 @@ export type AppSettings = {
   showDraftBadges: boolean;
   contactEmail: string;
   theme: ThemeMode;
-  memePopups: boolean;
   musicGenreId: string | null;
   musicEnabled: boolean;
 };
@@ -17,7 +16,6 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   showDraftBadges: true,
   contactEmail: "",
   theme: "light",
-  memePopups: true,
   musicGenreId: "deep-work",
   musicEnabled: true,
 };

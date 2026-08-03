@@ -1,22 +1,28 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { LOCAL_SESSION_COOKIE } from "@/lib/platform-types";
+import {
+  DEMO_SESSION_COOKIE,
+  LOCAL_SESSION_COOKIE,
+} from "@/lib/platform-types";
 import { getSupabaseEnv, isSupabaseConfigured } from "@/lib/supabase/config";
+
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
   const path = request.nextUrl.pathname;
   const isStudio = path.startsWith("/studio");
   const isAuthPage = path === "/login" || path === "/signup";
   const hasLocal = request.cookies.get(LOCAL_SESSION_COOKIE)?.value === "1";
+  const hasDemo = request.cookies.get(DEMO_SESSION_COOKIE)?.value === "1";
+  const canEnterStudio = hasLocal || hasDemo;
 
   if (!isSupabaseConfigured()) {
-    if (isStudio && !hasLocal) {
+    if (isStudio && !canEnterStudio) {
       const redirect = request.nextUrl.clone();
       redirect.pathname = "/login";
       redirect.searchParams.set("next", path);
       return NextResponse.redirect(redirect);
     }
-    if (isAuthPage && hasLocal) {
+    if (isAuthPage && canEnterStudio && !hasDemo) {
       const redirect = request.nextUrl.clone();
       redirect.pathname = "/studio";
       return NextResponse.redirect(redirect);
@@ -47,14 +53,14 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (isStudio && !user && !hasLocal) {
+  if (isStudio && !user && !canEnterStudio) {
     const redirect = request.nextUrl.clone();
     redirect.pathname = "/login";
     redirect.searchParams.set("next", path);
     return NextResponse.redirect(redirect);
   }
 
-  if (isAuthPage && (user || hasLocal)) {
+  if (isAuthPage && (user || (hasLocal && !hasDemo))) {
     const redirect = request.nextUrl.clone();
     redirect.pathname = "/studio";
     return NextResponse.redirect(redirect);
