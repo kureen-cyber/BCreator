@@ -19,9 +19,15 @@ export default function ExplorePage() {
     void loadProfiles().then(setProfiles);
   }, []);
 
+  const publicProfiles = useMemo(
+    () => profiles.filter((p) => p.isPublic !== false),
+    [profiles],
+  );
+  const privateCount = profiles.length - publicProfiles.length;
+
   const projects = useMemo(() => {
     const rows: ProjectRow[] = [];
-    for (const profile of profiles) {
+    for (const profile of publicProfiles) {
       for (const project of profile.projects) {
         if (!project.title.trim() && !project.summary.trim()) continue;
         rows.push({
@@ -33,20 +39,27 @@ export default function ExplorePage() {
       }
     }
     return rows;
-  }, [profiles]);
+  }, [publicProfiles]);
 
   return (
     <AppPageShell
       title="Explore projects"
       subtitle="Shipped work from cohort creators — open a card to see the build."
     >
+      {privateCount > 0 && (
+        <p className="mb-4 text-xs text-[var(--bf-steel)]">
+          {privateCount} profile{privateCount === 1 ? "" : "s"} opted out of
+          public listing.
+        </p>
+      )}
+
       {projects.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-[color-mix(in_oklab,var(--bf-ink)_20%,transparent)] px-4 py-10 text-center text-sm text-[var(--bf-steel)]">
-          No projects yet. Add titles and summaries on{" "}
+          No public projects yet. Add titles and summaries on{" "}
           <Link href="/profiles" className="text-[var(--bf-ink)] underline">
             Profiles
           </Link>
-          .
+          , and keep “Show on public explore” on.
         </p>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2">

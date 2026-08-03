@@ -15,8 +15,9 @@ export default function ContactPage() {
 
   useEffect(() => {
     void loadProfiles().then((loaded) => {
-      setProfiles(loaded);
-      setCreatorId(loaded[0]?.id ?? "");
+      const publicOnly = loaded.filter((p) => p.isPublic !== false);
+      setProfiles(publicOnly);
+      setCreatorId(publicOnly[0]?.id ?? "");
     });
   }, []);
 
@@ -54,7 +55,8 @@ export default function ContactPage() {
     >
       {profiles.length === 0 ? (
         <p className="text-sm text-[var(--bf-steel)]">
-          Add a profile first, then you can contact creators from here.
+          No public creators yet. Add a profile on Profiles and leave public
+          listing on — opted-out profiles are hidden here.
         </p>
       ) : (
         <form

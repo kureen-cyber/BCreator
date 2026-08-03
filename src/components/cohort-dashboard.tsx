@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AppNavMenu } from "@/components/app-nav-menu";
 import { BANTERFOLIO } from "@/lib/banterfolio-brand";
 import { COHORT } from "@/lib/cohort-story";
+import { PmStatusStrip } from "@/components/pm-status-strip";
 
 export function CohortDashboard() {
   return (
@@ -68,6 +69,12 @@ export function CohortDashboard() {
               Post scheduler
             </Link>
             <Link
+              href="/partners"
+              className="rounded-full border border-white/35 bg-white/10 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/18"
+            >
+              Partners
+            </Link>
+            <Link
               href="/profiles"
               className="rounded-full border border-transparent px-5 py-2.5 text-sm font-medium text-white/85 transition hover:text-white"
             >
@@ -76,6 +83,10 @@ export function CohortDashboard() {
           </div>
         </div>
       </section>
+
+      <div className="mx-auto max-w-5xl px-5 pb-4 md:px-8">
+        <PmStatusStrip />
+      </div>
 
       <section
         id="sprint"

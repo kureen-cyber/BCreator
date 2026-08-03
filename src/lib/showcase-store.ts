@@ -29,6 +29,7 @@ export function createEmptyProfile(): ShowcaseProfile {
     videoDataUrl: null,
     projects: emptyProjects(),
     status: "draft",
+    isPublic: true,
     createdAt: now,
     updatedAt: now,
   };
@@ -49,6 +50,7 @@ export function ensureProjectSlots(profile: ShowcaseProfile): ShowcaseProfile {
   return {
     ...withSlots,
     status: withSlots.status ?? "draft",
+    isPublic: withSlots.isPublic !== false,
   };
 }
 

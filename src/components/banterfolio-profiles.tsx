@@ -301,6 +301,11 @@ export function BanterfolioProfiles() {
                 )}
               >
                 {profile.displayName.trim() || "Untitled"}
+                {profile.isPublic === false && (
+                  <span className="ml-1.5 text-[10px] uppercase tracking-wider opacity-70">
+                    private
+                  </span>
+                )}
                 {profile.status === "draft" && (
                   <span className="ml-1.5 text-[10px] uppercase tracking-wider opacity-70">
                     draft
@@ -393,6 +398,24 @@ export function BanterfolioProfiles() {
               Remove
             </button>
           </div>
+
+          <label className="mb-5 flex cursor-pointer items-start gap-3 rounded-2xl border border-[color-mix(in_oklab,var(--bf-ink)_12%,transparent)] bg-[var(--bf-surface)] px-4 py-3">
+            <input
+              type="checkbox"
+              checked={active.isPublic !== false}
+              onChange={(e) => updateActive({ isPublic: e.target.checked })}
+              className="mt-1 h-4 w-4 accent-[var(--bf-cyan)]"
+            />
+            <span>
+              <span className="block text-sm font-medium text-[var(--bf-ink)]">
+                Show on public explore &amp; partner lists
+              </span>
+              <span className="mt-0.5 block text-xs text-[var(--bf-steel)]">
+                Uncheck to opt out — your profile stays editable here but is
+                hidden from Explore, Contact, and Partners.
+              </span>
+            </span>
+          </label>
 
           <div className="grid gap-6 lg:grid-cols-[minmax(240px,320px)_minmax(0,1fr)]">
             <section className="flex flex-col items-center gap-4">

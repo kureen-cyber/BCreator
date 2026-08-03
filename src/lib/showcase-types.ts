@@ -16,6 +16,8 @@ export type ShowcaseProfile = {
   videoDataUrl: string | null;
   projects: ShowcaseProject[];
   status: ProfileStatus;
+  /** When false, public surfaces show a private placeholder. */
+  isPublic: boolean;
   createdAt: string;
   updatedAt: string;
 };

@@ -18,6 +18,7 @@ type CloudRow = {
   status: "draft" | "ready";
   video_url: string | null;
   projects: CloudProject[];
+  is_public?: boolean;
   created_at: string;
   updated_at: string;
 };
@@ -46,6 +47,7 @@ export function toCloudRow(profile: ShowcaseProfile): CloudRow {
       link: project.link,
       coverUrl: isHttpUrl(project.coverDataUrl) ? project.coverDataUrl : null,
     })),
+    is_public: profile.isPublic !== false,
     created_at: profile.createdAt,
     updated_at: profile.updatedAt,
   };
@@ -68,6 +70,7 @@ export function fromCloudRow(row: CloudRow): ShowcaseProfile {
     videoDataUrl: row.video_url,
     projects,
     status: row.status === "ready" ? "ready" : "draft",
+    isPublic: row.is_public !== false,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
