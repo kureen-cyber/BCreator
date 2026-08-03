@@ -21,7 +21,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Banterfolio — Cohort dashboard",
   description:
-    "Four weekly sprints that shipped personal sites, a project management app, a communications app, and Banterfolio vibe marketing — powered by hands-on AI learning.",
+    "Three weekly sprints — Project Management App, Communication App, and Cohort Vibe Marketing (Banterfolio) — powered by hands-on AI learning.",
 };
 
 export default function RootLayout({

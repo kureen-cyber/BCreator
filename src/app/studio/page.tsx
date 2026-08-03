@@ -15,7 +15,7 @@ const CARDS = [
     icon: UserRound,
   },
   {
-    href: "/profiles",
+    href: "/studio/profiles",
     title: "Edit showcase profiles",
     body: "Update your public Banterfolio cards — privacy opt-out included.",
     icon: Users,

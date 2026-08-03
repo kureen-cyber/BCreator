@@ -1,69 +1,52 @@
-"use client";
-
-import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AppPageShell } from "@/components/app-page-shell";
-import { loadProfiles } from "@/lib/showcase-store";
-import type { ShowcaseProfile, ShowcaseProject } from "@/lib/showcase-types";
+import { getPublicShowcaseProfiles } from "@/lib/showcase-public";
+import { WEEK_PROJECT_TITLES } from "@/lib/cohort-story";
 
-type ProjectRow = ShowcaseProject & {
-  creatorName: string;
-  creatorHandle: string;
-  profileId: string;
-};
+export const dynamic = "force-dynamic";
 
-export default function ExplorePage() {
-  const [profiles, setProfiles] = useState<ShowcaseProfile[]>([]);
+export default async function ExplorePage() {
+  const { profiles, source } = await getPublicShowcaseProfiles();
 
-  useEffect(() => {
-    void loadProfiles().then(setProfiles);
-  }, []);
-
-  const publicProfiles = useMemo(
-    () => profiles.filter((p) => p.isPublic !== false),
-    [profiles],
-  );
-  const privateCount = profiles.length - publicProfiles.length;
-
-  const projects = useMemo(() => {
-    const rows: ProjectRow[] = [];
-    for (const profile of publicProfiles) {
-      for (const project of profile.projects) {
-        if (!project.title.trim() && !project.summary.trim()) continue;
-        rows.push({
+  const rows = profiles
+    .filter((p) => p.isPublic !== false)
+    .flatMap((profile) =>
+      profile.projects
+        .map((project, index) => ({
           ...project,
+          week: index + 1,
           creatorName: profile.displayName.trim() || "Untitled creator",
           creatorHandle: profile.handle.trim(),
           profileId: profile.id,
-        });
-      }
-    }
-    return rows;
-  }, [publicProfiles]);
+        }))
+        .filter(
+          (project) =>
+            project.title.trim() &&
+            (project.link.trim() || project.summary.trim()),
+        ),
+    );
 
   return (
     <AppPageShell
       title="Explore projects"
-      subtitle="Shipped work from cohort creators — open a card to see the build."
+      subtitle="Three weekly submissions — Project Management, Communication, and Cohort Vibe Marketing."
+      wide
     >
-      {privateCount > 0 && (
-        <p className="mb-4 text-xs text-[var(--bf-steel)]">
-          {privateCount} profile{privateCount === 1 ? "" : "s"} opted out of
-          public listing.
-        </p>
-      )}
+      <p className="mb-4 text-xs text-[var(--bf-steel)]">
+        {rows.length} shipped cards · {profiles.length} creators · {source}
+      </p>
 
-      {projects.length === 0 ? (
+      {rows.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-[color-mix(in_oklab,var(--bf-ink)_20%,transparent)] px-4 py-10 text-center text-sm text-[var(--bf-steel)]">
-          No public projects yet. Add titles and summaries on{" "}
-          <Link href="/profiles" className="text-[var(--bf-ink)] underline">
-            Profiles
-          </Link>
-          , and keep “Show on public explore” on.
+          No public projects yet. Check{" "}
+          <Link href="/api/showcase-profiles" className="underline">
+            /api/showcase-profiles
+          </Link>{" "}
+          or reseed Supabase.
         </p>
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {projects.map((project) => (
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {rows.map((project) => (
             <li
               key={`${project.profileId}-${project.id}`}
               className="overflow-hidden rounded-2xl border border-[color-mix(in_oklab,var(--bf-ink)_12%,transparent)] bg-white"
@@ -76,15 +59,26 @@ export default function ExplorePage() {
                     alt=""
                     className="h-full w-full object-cover"
                   />
-                ) : null}
+                ) : (
+                  <div className="flex h-full flex-col items-center justify-center gap-1 px-4 text-center">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--bf-cyan)]">
+                      Week {project.week}
+                    </span>
+                    <span className="text-xs text-[var(--bf-steel)]">
+                      {WEEK_PROJECT_TITLES[
+                        project.week as keyof typeof WEEK_PROJECT_TITLES
+                      ] ?? project.title}
+                    </span>
+                  </div>
+                )}
               </div>
               <div className="p-4">
                 <p className="text-xs text-[var(--bf-steel)]">
-                  {project.creatorName}
+                  Week {project.week} · {project.creatorName}
                   {project.creatorHandle ? ` · ${project.creatorHandle}` : ""}
                 </p>
                 <h2 className="mt-1 font-semibold text-[var(--bf-ink)]">
-                  {project.title.trim() || "Untitled project"}
+                  {project.title.trim()}
                 </h2>
                 {project.summary.trim() && (
                   <p className="mt-1 line-clamp-3 text-sm text-[var(--bf-steel)]">

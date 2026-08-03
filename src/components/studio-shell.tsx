@@ -22,7 +22,7 @@ import { useEffect, useState } from "react";
 const NAV = [
   { href: "/studio", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { href: "/studio/brand", label: "Brand", icon: UserRound },
-  { href: "/profiles", label: "Profiles", icon: Users },
+  { href: "/studio/profiles", label: "Profiles", icon: Users },
   { href: "/studio/interest", label: "Interest", icon: HeartHandshake },
   { href: "/studio/captions", label: "Captions", icon: Sparkles },
   { href: "/studio/calendar", label: "Calendar", icon: CalendarDays },

@@ -41,13 +41,13 @@ export function CohortDashboard() {
             {BANTERFOLIO.name}
           </p>
           <h1 className="bf-rise bf-rise-delay-1 mt-5 max-w-2xl font-[family-name:var(--font-display)] text-2xl leading-snug text-[color-mix(in_oklab,white_92%,var(--bf-cyan))] sm:text-3xl">
-            Four products. One week each. A cohort that ships.
+            Three products. One week each. A cohort that ships.
           </h1>
           <p className="bf-rise bf-rise-delay-2 mt-4 max-w-xl text-base leading-relaxed text-[color-mix(in_oklab,white_78%,transparent)] sm:text-lg">
-            Meet the builders who moved week by week — from personal sites to
-            project tools, communications, and vibe marketing — proving
-            AI-powered, hands-on learning can turn each seven-day sprint into
-            working software.
+            Meet the builders who moved week by week — project management,
+            communications, and cohort vibe marketing — proving AI-powered,
+            hands-on learning can turn each seven-day sprint into working
+            software.
           </p>
           <div className="bf-rise bf-rise-delay-3 mt-8 flex flex-wrap gap-3">
             <Link

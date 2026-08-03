@@ -27,11 +27,11 @@ Banterfolio showcases builder creators who use AI and coding to ship solution-fo
 
 ### Surfaces
 
-- `/` — public cohort dashboard (weekly sprint story + PM status)
-- `/profiles`, `/explore`, `/partners` — public roster, projects, hire intros
+- `/` — public cohort dashboard (3-week sprint story + PM status)
+- `/profiles`, `/explore`, `/partners` — **server-rendered** roster from Supabase (`showcase_profiles`)
+- `/api/showcase-profiles` — JSON health check for peer review (count + source)
 - `/demo` — reviewer Studio tour without signup
-- `/login`, `/signup`, `/studio` — cohort Studio (profiles, interest, captions, calendar)
-- `/captions`, `/scheduler`, `/settings` — public tools + preferences
+- `/studio/*` — cohort Studio (edit profiles, interest, captions, calendar)
 
 ### Recent updates
 

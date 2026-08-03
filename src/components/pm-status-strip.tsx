@@ -33,7 +33,7 @@ export function PmStatusStrip({ className }: { className?: string }) {
           Request intro →
         </Link>
       </div>
-      <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid gap-2 sm:grid-cols-3">
         {PM_STATUS_SNAPSHOT.map((item) => (
           <li
             key={item.project}

@@ -15,9 +15,15 @@ function uuidFrom(key) {
 }
 
 const PROJECT_TITLES = {
-  1: "PM platform",
-  2: "Communications app",
-  3: "Public showcase",
+  1: "Project Management App",
+  2: "Communication App",
+  3: "Cohort Vibe Marketing App",
+};
+
+const PROJECT_BLURBS = {
+  1: "Week 1 — project management app from the Hult cohort sprint.",
+  2: "Week 2 — communication app from the Hult cohort sprint.",
+  3: "Week 3 — cohort vibe marketing / public showcase.",
 };
 
 const list = JSON.parse(
@@ -89,37 +95,75 @@ function extractRepo(text) {
     : "";
 }
 
-function extractTitle(text, n) {
-  const bold = text.match(/\*\*([^*]{3,80})\*\*/);
-  if (bold && !/stack|repo|baseline|auth|production|url/i.test(bold[1])) {
-    return bold[1].trim();
-  }
-  return PROJECT_TITLES[n] || "Cohort project";
-}
+function extractImages(text, repoUrl, submissionPath) {
+  const found = [];
+  const md = [...text.matchAll(/!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)];
+  for (const m of md) found.push(m[1]);
+  const html = [...text.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)];
+  for (const m of html) found.push(m[1]);
+  const bare = [
+    ...text.matchAll(/https?:\/\/[^\s)"']+\.(?:png|jpe?g|webp|gif)(?:\?[^\s)"']*)?/gi),
+  ];
+  for (const m of bare) found.push(m[0]);
 
-function extractSummary(text, n) {
-  const lines = text
-    .split("\n")
-    .map((l) => l.trim())
-    .filter(Boolean);
-  for (const line of lines.slice(1, 14)) {
-    if (
-      line.startsWith("#") ||
-      line.startsWith("http") ||
-      line.startsWith("!") ||
-      line.startsWith("|") ||
-      line.startsWith("```")
-    ) {
+  const abs = [];
+  for (const raw of found) {
+    let src = raw.trim();
+    if (!src || src.startsWith("data:")) continue;
+    if (src.startsWith("./") || src.startsWith("../") || !/^https?:\/\//i.test(src)) {
+      const clean = src.replace(/^\.\//, "");
+      if (repoUrl) {
+        // raw github for repo assets
+        const repoPath = repoUrl.replace(/https?:\/\/github\.com\//i, "");
+        abs.push(
+          `https://raw.githubusercontent.com/${repoPath}/main/${clean}`,
+        );
+        abs.push(
+          `https://raw.githubusercontent.com/${repoPath}/master/${clean}`,
+        );
+      }
+      if (submissionPath) {
+        const dir = submissionPath.includes("/")
+          ? submissionPath.replace(/\/[^/]+$/, "")
+          : `submissions/${submissionPath}`;
+        abs.push(
+          `https://raw.githubusercontent.com/rogerSuperBuilderAlpha/hult-cohort-program/main/${dir}/${clean}`,
+        );
+      }
       continue;
     }
-    if (line.length > 35 && line.length < 240) {
-      return line
-        .replace(/^[-*]\s*/, "")
-        .replace(/\*\*/g, "")
-        .slice(0, 200);
-    }
+    abs.push(src);
   }
-  return `Summer Pilot 2026 — Project ${n} submission from the cohort program.`;
+  return [...new Set(abs)];
+}
+
+function coverFromDeploy(link) {
+  if (!link || !/^https?:\/\//i.test(link)) return null;
+  // Live screenshot of the shipped app — used when README has no image.
+  return `https://image.thum.io/get/width/960/crop/540/noanimate/${link}`;
+}
+
+function cleanSummary(text, n) {
+  const stripped = text
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const lines = stripped
+    .split(/(?<=\.)\s+/)
+    .map((l) => l.trim())
+    .filter(
+      (l) =>
+        l.length > 40 &&
+        l.length < 220 &&
+        !/^https?:/i.test(l) &&
+        !/^#/.test(l) &&
+        !/^- \*\*/.test(l) &&
+        !/submission - @/i.test(l) &&
+        !/GET \/api/i.test(l),
+    );
+  return lines[0] || PROJECT_BLURBS[n] || PROJECT_TITLES[n];
 }
 
 const DENY_HANDLES = new Set(
@@ -254,20 +298,27 @@ for (const entry of files) {
   if (/^(agents|readme|pr_body|submission|design)/i.test(handle)) continue;
 
   const n = projectNum(label, text);
-  if (!n) continue;
+  if (!n || n > 3) continue;
 
   const url = extractUrl(text);
   const repo = extractRepo(text);
+  const images = extractImages(text, repo, path);
   const person = ensure(handle);
   const idKey = `${handle.toLowerCase()}-p${n}`;
   if (person.projects.some((p) => p.idKey === idKey)) continue;
 
+  const cover =
+    images.find((u) => /\.(png|jpe?g|webp|gif)(\?|$)/i.test(u)) ||
+    coverFromDeploy(url) ||
+    null;
+
   person.projects.push({
     idKey,
     weekOrder: n,
-    title: extractTitle(text, n).slice(0, 80),
-    summary: extractSummary(text, n),
+    title: PROJECT_TITLES[n],
+    summary: cleanSummary(text, n).slice(0, 200),
     link: url || repo || "",
+    coverUrl: cover,
     submission: label,
   });
 }
@@ -286,10 +337,10 @@ if (kureen && !kureen.projects.some((p) => p.weekOrder === 3)) {
   kureen.projects.push({
     idKey: "kureen-cyber-p3",
     weekOrder: 3,
-    title: "Banterfolio",
-    summary:
-      "Project 3 — vibe marketing showcase for the cohort: profiles, partners, and Studio.",
+    title: PROJECT_TITLES[3],
+    summary: PROJECT_BLURBS[3],
     link: "https://banterfolio.vercel.app/",
+    coverUrl: coverFromDeploy("https://banterfolio.vercel.app/"),
     submission: "kureen-cyber-project-3 (Banterfolio)",
   });
   kureen.projects.sort((a, b) => a.weekOrder - b.weekOrder);
@@ -300,50 +351,57 @@ writeFileSync(
   JSON.stringify(people, null, 2),
 );
 
-function padProjects(projects) {
-  const slots = [...projects];
-  while (slots.length < 3) {
-    slots.push({
-      idKey: `empty-${slots.length}`,
-      weekOrder: slots.length + 1,
-      title: "",
+/** Exactly three weekly slots — PM, Comms, Vibe Marketing. */
+function normalizeWeekSlots(projects) {
+  const byWeek = new Map(projects.map((p) => [p.weekOrder, p]));
+  return [1, 2, 3].map((week) => {
+    const existing = byWeek.get(week);
+    if (existing) {
+      return {
+        ...existing,
+        weekOrder: week,
+        title: PROJECT_TITLES[week],
+        summary: existing.summary || PROJECT_BLURBS[week],
+        coverUrl: existing.coverUrl || coverFromDeploy(existing.link),
+      };
+    }
+    return {
+      idKey: `empty-w${week}`,
+      weekOrder: week,
+      title: PROJECT_TITLES[week],
       summary: "",
       link: "",
+      coverUrl: null,
       submission: "",
-    });
-  }
-  return slots.slice(0, Math.max(3, projects.length));
+    };
+  });
 }
 
-const now = "2026-08-02T20:00:00.000Z";
-const seedProfiles = people.map((person, index) => {
+const now = "2026-08-03T16:00:00.000Z";
+const seedProfiles = people.map((person) => {
   const id = uuidFrom(`banterfolio-profile:${person.handle.toLowerCase()}`);
-  const projects = padProjects(person.projects).map((project) => ({
-    id: uuidFrom(`banterfolio-project:${person.handle}:${project.idKey}`),
+  const projects = normalizeWeekSlots(person.projects).map((project) => ({
+    id: uuidFrom(`banterfolio-project:${person.handle}:w${project.weekOrder}`),
     title: project.title,
     summary: project.summary,
     link: project.link,
-    coverDataUrl: null,
+    coverDataUrl: project.coverUrl,
   }));
 
-  const hasLinks = person.projects.some((p) => p.link);
+  const shipped = person.projects.filter((p) => p.link);
   return {
     id,
     displayName: person.displayName,
     handle: person.handle,
-    tagline: hasLinks
-      ? "Cohort builder — GitHub-visible proof from the Hult pilot."
+    tagline: shipped.length
+      ? `Cohort builder — ${shipped.length} weekly submission${shipped.length === 1 ? "" : "s"} with public proof.`
       : "Cohort builder — submission on file in hult-cohort-program.",
     videoDataUrl: null,
-    status: hasLinks ? "ready" : "draft",
+    status: shipped.length ? "ready" : "draft",
     isPublic: true,
     projects,
     createdAt: now,
     updatedAt: now,
-    _meta: {
-      submissionCount: person.projects.length,
-      submissions: person.projects.map((p) => p.submission).filter(Boolean),
-    },
   };
 });
 
@@ -356,7 +414,7 @@ const ts = `import type { ShowcaseProfile } from "@/lib/showcase-types";
  * Regenerate: node scripts/build-cohort-from-submissions.mjs
  */
 export const COHORT_SEED_PROFILES: ShowcaseProfile[] = ${JSON.stringify(
-  seedProfiles.map(({ _meta, ...rest }) => rest),
+  seedProfiles,
   null,
   2,
 )};
@@ -370,28 +428,22 @@ export type PmStatusItem = {
 
 export const PM_STATUS_SNAPSHOT: PmStatusItem[] = [
   {
-    project: "Personal / PM platforms",
+    project: "Project Management App",
     week: 1,
     status: "shipped",
-    detail: "Project 1 submissions live across the cohort roster.",
+    detail: "Week 1 PM apps live — deploy links on public profiles.",
   },
   {
-    project: "Communications apps",
+    project: "Communication App",
     week: 2,
     status: "shipped",
-    detail: "Project 2 deploy links + repos in public profiles.",
+    detail: "Week 2 comms apps shipped across the cohort roster.",
   },
   {
-    project: "Public showcase / vibe marketing",
+    project: "Cohort Vibe Marketing App",
     week: 3,
     status: "in-review",
-    detail: "Review-week showcase — Banterfolio + partner intros.",
-  },
-  {
-    project: "Hiring readiness",
-    week: 4,
-    status: "active",
-    detail: "Partners request intros; creators track interest in Studio.",
+    detail: "Week 3 Banterfolio showcase — partners request intros here.",
   },
 ];
 
