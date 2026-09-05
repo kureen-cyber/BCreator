@@ -1,4 +1,4 @@
-# Banterfolio (BCreator)
+# Banterfolio
 
 Vibe marketing platform for cohort builder-creators — public showcase + Studio MVP.
 
